@@ -43,6 +43,12 @@ DATABASES = {
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 SESSION_COOKIE_HTTPONLY = True
+# SameSite is overridden per-environment (see dev.py / prod.py):
+# - dev: 'Lax' — frontend and backend share the same host (localhost), no cross-site issue
+# - prod: 'None' (+ Secure=True) — Railway deploys frontend/backend on different
+#   subdomains, making every API call cross-site; 'Lax' silently drops the cookie
+#   on fetch/XHR requests, which looks like "losing the session" after login.
+#   'SameSite=None' REQUIRES Secure=True or browsers reject the cookie outright.
 SESSION_COOKIE_SAMESITE = 'Lax'
 
 ACCESS_KEY = os.environ.get('ACCESS_KEY', '')
