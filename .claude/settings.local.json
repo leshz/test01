@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rtk ls *)",
+      "Bash(rtk read *)",
+      "Bash(rtk grep *)",
+      "Bash(rtk npm *)",
+      "Bash(rtk lint *)",
+      "Bash(rm -f App.css index.css assets/react.svg assets/vite.svg assets/hero.png)",
+      "Bash(rmdir assets *)"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+.zone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+}
+
+.zone:hover {
+  border-color: var(--color-primary);
+}
+
+.zoneActive {
+  border-color: var(--color-primary);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.zoneDisabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.title {
+  margin: 0 0 var(--space-xs);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.input {
+  display: none;
+}
